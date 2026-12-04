@@ -278,13 +278,17 @@
       async function startCamera() {
         stopLive();
         say('카메라를 켜는 중이에요...');
+        let stream;
         try {
           if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { name: 'NoMediaDevices' };
-          liveStream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+          stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
         } catch (e) { say(Scanner.cameraMessage(e)); return; }
+        // 권한 창이 떠 있는 동안 두 번 누르면 카메라가 둘 온다 — 먼저 온 것은 끄고 마지막 것만 쓴다
+        stopLive(); liveStream = stream;
         const video = el('video', 'scan-video');
-        video.playsInline = true; video.muted = true; video.srcObject = liveStream;
+        video.playsInline = true; video.muted = true; video.srcObject = stream;
         await video.play().catch(() => {});
+        if (liveStream !== stream) return;  // 그사이 더 새로 켠 카메라가 화면을 맡았다
         stage.replaceChildren(video);
         say('양손으로 종이를 들고 화면에 종이가 다 들어오게 비춰요. 좌우가 반대로 보이지 않아요.');
         setButtons([button('찍기 (3초 뒤)', () => countdown(video), true), button('끄기', () => { stopLive(); resultURL ? showResult() : showIdle(); })]);
