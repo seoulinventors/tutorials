@@ -12,6 +12,10 @@
 .copy-btn:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--black)}
 .copy-btn.done{background:var(--yellow);color:var(--black)}
 .copy-label{margin:18px 0 0 48px;font-size:14px;font-weight:700;color:var(--muted)}
+/* 복사 상자 속 「내가 쓴 기획서」 — 노란 칸과 같은 색이라 내 글이 들어간 게 보인다 */
+/* shortcut: 칸 하나로 묶으려고 block — 자리표시가 줄 가운데 오면 줄이 끊긴다, 그런 틀이 생기면 inline 으로 */
+.copy-body mark.filled{display:block;background:#fff8dc;color:inherit;border:2px solid var(--yellow);
+  border-radius:var(--radius-sm);padding:8px 12px}
 
 /* ── 쓰는 칸 · 기획서 ─────────────────────────────────── */
 .write,.plan textarea{display:block;width:100%;font:400 16px/1.6 var(--kr);color:var(--ink);

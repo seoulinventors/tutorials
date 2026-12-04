@@ -40,10 +40,33 @@
    * @returns {string}
    */
   function fillTemplate(tpl, get) {
-    return tpl.replace(/\{\{(\w+):([\w-]+)\}\}/g, (m, kind, id) => {
+    return fillSegments(tpl, get).map(s => s.text).join('');
+  }
+
+  /**
+   * Split a filled template into segments, marking the parts that came from placeholders.
+   * 틀을 조각으로 나눈다 — 채워 넣은 자리는 filled: true (화면에서 「내가 쓴 글」로 칠하려고).
+   * @param {string} tpl
+   * @param {(kind:string, id:string) => (string|null)} get
+   * @returns {Array<{text:string, filled:boolean}>}
+   */
+  function fillSegments(tpl, get) {
+    const out = [];
+    const push = (text, filled) => {
+      if (!text) return;
+      const last = out[out.length - 1];
+      if (last && last.filled === filled && !filled) last.text += text; else out.push({ text, filled });
+    };
+    let at = 0;
+    tpl.replace(/\{\{(\w+):([\w-]+)\}\}/g, (m, kind, id, i) => {
+      push(tpl.slice(at, i), false);
       const v = get(kind, id);
-      return v == null ? m : v;
+      push(v == null ? m : v, v != null);
+      at = i + m.length;
+      return m;
     });
+    push(tpl.slice(at), false);
+    return out;
   }
 
   /**
@@ -73,7 +96,7 @@
   }
 
   // ── 여기부터 브라우저 전용 ─────────────────────────────────────
-  const Parts = { formText, fillTemplate, resetKeys, safeSet };
+  const Parts = { formText, fillTemplate, fillSegments, resetKeys, safeSet };
 
   if (typeof document !== 'undefined') {
     const prefix = () => (document.documentElement.dataset.store || 'tutorial') + ':';
@@ -86,7 +109,7 @@
       warned = true;
       const bar = document.createElement('div');
       bar.className = 'parts-alert';
-      bar.textContent = '저장 공간이 꽉 찼어요. 쓴 글이 저장되지 않으니 강사에게 알려 주세요!';
+      bar.textContent = '저장 공간이 꽉 찼어요. 선생님께 알려 주세요!';
       document.body.prepend(bar);
     }
 
@@ -108,10 +131,19 @@
     }
     const getter = (kind, id) => (kind === 'plan' ? planOf(id) : null);
 
-    // 복사 상자들: 처음 글을 틀로 기억하고, 기획서가 바뀌면 보이는 글도 바꾼다
+    // 복사 상자들: 처음 글을 틀로 기억하고, 기획서가 바뀌면 보이는 글도 바꾼다.
+    // 채워 넣은 기획서는 노란 칸과 같은 색으로 칠한다 — 아이가 「내가 고친 게 들어갔다」를 바로 보게
     const copies = [];
     function renderCopies() {
-      copies.forEach(c => { c.body.textContent = fillTemplate(c.tpl, getter); });
+      copies.forEach(c => {
+        c.body.replaceChildren(...fillSegments(c.tpl, getter).map(s => {
+          if (!s.filled) return document.createTextNode(s.text);
+          const m = document.createElement('mark');
+          m.className = 'filled';
+          m.textContent = s.text;
+          return m;
+        }));
+      });
     }
 
     function initCopy(box) {

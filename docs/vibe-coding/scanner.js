@@ -223,9 +223,9 @@
     if (/NotReadable|Abort|TrackStart/.test(n))
       return '다른 창이 카메라를 쓰고 있어요. 그 창(Photo Booth, 다른 탭)을 닫고 다시 눌러요.';
     if (/NotFound|Overconstrained|DevicesNotFound/.test(n))
-      return '카메라를 찾지 못했어요. 강사에게 알려 주세요.';
+      return '카메라를 찾지 못했어요. 선생님께 알려 주세요.';
     if (n === 'NoMediaDevices')
-      return '이 주소에서는 카메라를 쓸 수 없어요. 강사가 알려 준 튜토리얼 주소로 다시 열어요.';
+      return '이 주소에서는 카메라를 쓸 수 없어요. 선생님이 알려 준 튜토리얼 주소로 다시 열어요.';
     return '카메라를 켜지 못했어요. 페이지를 새로고침한 뒤 다시 눌러요.';
   }
 

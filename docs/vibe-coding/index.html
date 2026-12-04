@@ -91,6 +91,7 @@ section{margin:72px 0 0}
 .step-t{font-family:var(--kr-display);font-weight:800;font-size:19px;line-height:1.45;padding-top:3px}
 .step-d{margin:0 0 14px 48px;color:var(--muted);font-size:15.5px}
 .step img{width:100%;display:block;border:2px solid var(--black)}  /* 캡처는 각지게 */
+.step video.demo{width:100%;display:block;border:2px solid var(--black);background:#000}  /* 과정 영상도 캡처처럼 */
 
 /* ══ 팁 — 주황 스파크 ════════════════════════════════════ */
 .tip{background:#fff;border:2px solid var(--orange);border-radius:var(--radius-sm);
@@ -126,20 +127,8 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
 }
 
 
-/* ── 눌러서 크게 보기 ─────────────────────────────────────
-   캡처를 문서 폭에 맞춰 줄이면 속성 패널 글씨가 안 읽힌다.
-   누르면 폭 1200px 로 화면 전체에 띄우고, 다시 누르면 닫는다. */
+/* ── 눌러서 크게 보기 — 누르면 새 창에 원본 크기로 연다 (아래 스크립트) ── */
 .step img,.preview img{cursor:zoom-in}
-#zoom{position:fixed;inset:0;z-index:9999;display:none;overflow:auto;
-  background:rgba(0,0,0,.96);cursor:zoom-out;padding:24px 24px 64px;text-align:center}
-#zoom.on{display:flex}   /* 가운데 놓기 — 넘칠 때 스크롤이 살아 있도록 img 에 margin:auto */
-#zoom:fullscreen{width:100vw;height:100vh}
-#zoom:-webkit-full-screen{width:100vw;height:100vh}
-#zoom img{max-width:none;width:auto;height:auto;margin:auto;
-  border:2px solid #000;background:#fff}
-#zoom .hint{position:fixed;left:0;right:0;bottom:16px;margin:0;color:#fff;opacity:.8;
-  font-family:var(--kr);font-weight:700;font-size:14px;pointer-events:none}
-@media print{#zoom{display:none!important}}
 
 /* ── 내려받는 파일 묶음 ────────────────────────────────────
    글자만 있으면 어떤 사진인지 모른다. 썸네일로 보여주고 누르면 내려받는다.
@@ -181,12 +170,12 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
   <p class="eyebrow">바이브코딩 기초</p>
   <h1>말로 만드는 나만의 앱</h1>
   <p class="lead">코드를 몰라도 괜찮아요. 무엇을 만들지 정확하게 말하면 AI가 코드를 써 줘요.
-     오늘은 같은 네 단계로 앱을 두 개 만들어요. 처음은 강사와 함께, 다음은 혼자!</p>
+     오늘은 같은 네 단계로 앱을 두 개 만들어요. 처음은 선생님과 함께, 다음은 혼자!</p>
   <ul class="facts">
     <li>걸리는 시간 <b>약 100분</b></li>
     <li>도구 <b>Gemini Canvas</b></li>
-    <li>준비물 <b>맥북 · 종이 · 연필 · 색연필</b></li>
-    <li>계정 <b>클럽 계정</b> (강사가 알려 줘요)</li>
+    <li>준비물 <b>노트북 · 종이 · 연필 · 색연필</b></li>
+    <li>계정 <b>클럽 계정</b> (선생님이 알려 줘요)</li>
   </ul>
   <div class="preview">
     <img src="img/cover.jpg" alt="컵라면 3분이 맞춰진 AI 타이머">
@@ -237,7 +226,7 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
       <dd>Gemini 안의 작업판. 만든 앱을 바로 눌러 볼 수 있어요.</dd>
     </dl>
   </div>
-  <p class="sec-why">강사가 알려 준 <b>클럽 계정</b>으로 <code>gemini.google.com</code> 에 들어가 있어야 해요.</p>
+  <p class="sec-why">선생님이 알려 준 <b>클럽 계정</b>으로 <code>gemini.google.com</code> 에 들어가 있어야 해요.</p>
 
   <div class="step">
     <div class="step-h"><div class="num">1</div><div class="step-t">왼쪽 위 「새 채팅」을 누른다</div></div>
@@ -262,7 +251,7 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
     <p class="step-d">오른쪽 아래가 「자동 모드」인지도 봐요. 다르면 눌러서 「자동 모드」로 바꿔요. 다른 모드에서는 AI가 중간에 멈출 때가 있어요.</p>
     <img src="img/s05.jpg" alt="Canvas 가 켜지고 자동 모드인 입력창">
     <div class="tip"><svg width="22" height="22"><use href="#m-spark"/></svg>
-      <div><b>꼭 지켜요.</b> 별명만 써요. 이름 · 주소 · 전화번호 · 학교 이름 · 얼굴 사진은 앱에도 AI에게도 넣지 않아요.
+      <div><b>꼭 지켜요.</b> 이름 · 주소 · 전화번호 · 학교 이름 · 얼굴 사진은 앱에도 AI에게도 넣지 않아요.
       친구들과 같은 클럽 계정을 쓰니까, 왼쪽 목록에 있는 다른 사람의 채팅은 열지 않아요.</div></div>
   </div>
 </section>
@@ -282,8 +271,8 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
       <dd>만들기 전에 무엇을, 누구를 위해, 어떻게 만들지 적은 종이. 진짜 개발자들도 써요.</dd>
       <dt><span class="chip">사용자 시나리오</span></dt>
       <dd>누가, 언제, 어떻게 이 앱을 쓰는지 짧은 이야기로 쓴 것.</dd>
-      <dt><span class="chip">기술스택</span></dt>
-      <dd>만드는 데 쓰는 도구. 오늘은 Gemini Canvas 하나예요.</dd>
+      <dt><span class="chip">사용하는 도구</span></dt>
+      <dd>앱을 만드는 데 쓰는 프로그램. 오늘은 Gemini Canvas 하나예요.</dd>
       <dt><span class="chip">스케치</span></dt>
       <dd>화면이 어떻게 생겼는지 손으로 그린 그림. 글보다 그림이 AI에게 더 잘 전해져요.</dd>
     </dl>
@@ -291,7 +280,8 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
 
   <div class="step">
     <div class="step-h"><div class="num">6</div><div class="step-t">기획서를 읽고, 바꾸고 싶은 곳을 고쳐 쓴다</div></div>
-    <p class="step-d">노란 칸은 내가 쓰는 칸이에요. 쓰는 즉시 저장돼요.</p>
+    <p class="step-d">노란 칸에 미리 쓰여진 기획서를 내 마음에 들도록 고치고 Gemini 에 옮겨 써요.
+       옮길 때는 9번의 [복사]를 한 번만 누르면 돼요. 고친 기획서가 부탁 글과 함께 복사돼요.</p>
     <form class="plan" data-plan="p1" data-heading="[한 장 기획서]" onsubmit="return false">
       <h5>한 장 기획서 — AI 타이머</h5>
       <div class="row"><label>1. 제목<small>앱 이름</small></label>
@@ -302,8 +292,8 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
         <textarea data-save="p1-scenario" data-label="3. 사용자 시나리오" rows="3" data-example="내가 '컵라면'이라고 쓰고 'AI로 맞추기'를 누른다 → 3분이 맞춰지고 이유가 한 줄 나온다 → 시작을 누른다 → 끝나면 소리와 함께 화면이 반짝인다."></textarea></div>
       <div class="row"><label>4. 주요기능<small>꼭 있어야 하는 기능</small></label>
         <textarea data-save="p1-features" data-label="4. 주요기능" rows="2" data-example="큰 숫자 타이머, 1·3·5분 버튼, 시작·멈춤·다시 버튼, 말로 시간 맞추기(AI), 끝나면 알림, 화면 반짝임"></textarea></div>
-      <div class="row"><label>5. 기술스택<small>만드는 도구</small></label>
-        <textarea data-save="p1-stack" data-label="5. 기술스택" rows="1" data-example="Gemini Canvas"></textarea></div>
+      <div class="row"><label>5. 사용하는 도구<small>앱을 만드는 프로그램</small></label>
+        <textarea data-save="p1-stack" data-label="5. 사용하는 도구" rows="1" data-example="Gemini Canvas"></textarea></div>
       <div class="row"><label>6. 주요화면<small>손그림 스케치 — 그림은 ②에서 따로 붙여요</small></label>
         <textarea data-save="p1-screen" data-label="6. 주요화면" rows="1" data-example="함께 붙인 손그림 스케치처럼. 밝고 단순하게."></textarea></div>
     </form>
@@ -313,13 +303,16 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
     <div class="step-h"><div class="num">7</div><div class="step-t">종이에 타이머 화면을 손으로 그린다</div></div>
     <p class="step-d">가운데 아주 큰 숫자, 위에 입력칸과 「AI로 맞추기」 버튼, 아래에 시작 · 멈춤 · 다시 버튼.
        선은 진하게, 글씨는 크게 그려요. 3분이면 충분해요.</p>
-    <img src="img/sketch-example.jpg" alt="손으로 그린 타이머 화면 예시">
+    <img src="img/sketch-hand.jpg" alt="손으로 그린 타이머 화면 예시 (스캐너로 편 것)">
   </div>
 
   <div class="step">
     <div class="step-h"><div class="num">8</div><div class="step-t">스케치를 찍어서 반듯하게 편다</div></div>
     <p class="step-d">[카메라 켜기] → 양손으로 종이를 들고 비춰요 → [찍기]를 누르면 <b>3초 뒤</b>에 찍혀요.
        그다음 초록 점 네 개를 종이 귀퉁이로 끌어다 놓고 [펴기]를 눌러요.</p>
+    <video class="demo" src="img/scan-demo.mp4" autoplay loop muted playsinline
+           aria-label="스케치를 찍고 네 귀퉁이를 맞춰 펴는 과정"></video>
+    <p class="step-d">위 영상처럼 해 봐요. 아래가 내 스캐너예요.</p>
     <div data-scanner="p1-sketch"></div>
     <div class="tip"><svg width="22" height="22"><use href="#m-spark"/></svg>
       <div><b>왜 펴요?</b> 그냥 찍으면 종이가 비스듬하고, 뒤에 선 친구와 책상까지 같이 찍혀요.
@@ -346,7 +339,7 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
 
   <div class="step">
     <div class="step-h"><div class="num">9</div><div class="step-t">[복사]를 누르고, Gemini 입력창을 누른 뒤 <code>⌘V</code></div></div>
-    <p class="step-d">부탁 글 아래에 ①에서 쓴 기획서가 저절로 붙어 있어요. 기획서를 고치면 이 상자도 따라 바뀌어요.</p>
+    <p class="step-d">부탁 글 아래 <b>노란 부분이 6번에서 내가 고친 기획서</b>예요. 기획서를 고치면 이 상자도 따라 바뀌어요.</p>
     <div class="copy">아래 한 장 기획서를 함께 보완해 개발계획을 세워줘. 아직 앱은 만들지 마.
 - 빠졌거나 애매한 곳을 초등학생이 쓰기 쉽게 채우고, 채운 곳에는 [보완]이라고 표시해 줘.
 - 가장 핵심 기능부터, 한 단계에 기능 하나씩. 단계별로 개발계획을 세워줘. 3단계가 좋을 것 같아.
@@ -384,8 +377,8 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
     <img src="img/s13.jpg" alt="채팅 이름 변경 메뉴">
   </div>
   <div class="step">
-    <div class="step-h"><div class="num">14</div><div class="step-t">내 별명과 앱 이름을 쓰고 「이름 변경」</div></div>
-    <p class="step-d">예: <code>번개 - AI 타이머</code>. 실제 이름은 쓰지 않아요.</p>
+    <div class="step-h"><div class="num">14</div><div class="step-t">내 이름과 앱 이름을 쓰고 「이름 변경」</div></div>
+    <p class="step-d">예: <code>민준 - AI 타이머</code></p>
     <img src="img/s14.jpg" alt="채팅 이름 입력">
   </div>
 </section>
@@ -416,13 +409,14 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
     <div class="copy">기획서의 1단계를 만들어 줘.</div>
   </div>
   <div class="step">
-    <div class="step-h"><div class="num look">16</div><div class="step-t">타이머 앱이 나왔어요 — 직접 눌러 봐요</div></div>
+    <div class="step-h"><div class="num look">16</div><div class="step-t">1단계 앱이 나왔어요 — 「꼭 확인할 사항」을 해 봐요</div></div>
+    <p class="step-d">②에서 AI가 쓴 개발계획(채팅을 위로 올리면 있어요)에서 <b>1단계의 「꼭 확인할 사항」</b>을 하나씩 직접 눌러 봐요.
+       안 되는 것이 있으면 22번 말하는 틀로 한 가지씩 고쳐 달라고 해요.</p>
     <p class="step-d">앱이 작게 보이면 Canvas 위쪽 오른쪽의 「전체 화면」 단추를 눌러 크게 봐요. 같은 자리를 한 번 더 누르면 돌아와요.
        그림은 예시예요. 내 앱은 색과 모양이 달라도 괜찮아요.</p>
     <img src="img/s16.jpg" alt="1단계 결과 예시">
     <ul class="checks">
-      <li><label><input type="checkbox" data-save="p1-s1a">1분을 누르고 시작하면 숫자가 줄어든다</label></li>
-      <li><label><input type="checkbox" data-save="p1-s1b">멈춤 · 다시가 된다</label></li>
+      <li><label><input type="checkbox" data-save="p1-s1ok">1단계 「꼭 확인할 사항」을 모두 해 봤다</label></li>
     </ul>
   </div>
   <div class="step">
@@ -432,12 +426,13 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
     <p class="step-d" style="margin-top:10px">AI가 「만들어 볼게요」라고 답만 하고 앱이 그대로면, 같은 글을 한 번 더 보내요.</p>
   </div>
   <div class="step">
-    <div class="step-h"><div class="num look">18</div><div class="step-t">1분을 맞추고 끝날 때까지 기다려 봐요</div></div>
+    <div class="step-h"><div class="num look">18</div><div class="step-t">2단계 앱이 나왔어요 — 「꼭 확인할 사항」을 해 봐요</div></div>
+    <p class="step-d">②에서 AI가 쓴 개발계획(채팅을 위로 올리면 있어요)에서 <b>2단계의 「꼭 확인할 사항」</b>을 해 봐요.
+       예를 들면 1분을 맞추고 끝날 때까지 기다려 보는 것처럼요. 노트북 소리도 켜 둬요.</p>
     <p class="step-d">그림은 예시예요. 그림 위쪽의 「AI로 맞추기」 칸은 3단계에서 생겨요. 지금 내 앱에 없어도 괜찮아요.</p>
     <img src="img/s18.jpg" alt="2단계 결과 예시">
     <ul class="checks">
-      <li><label><input type="checkbox" data-save="p1-s2a">시간이 끝나면 화면이 반짝인다</label></li>
-      <li><label><input type="checkbox" data-save="p1-s2b">노트북 소리를 켜면 소리가 난다</label></li>
+      <li><label><input type="checkbox" data-save="p1-s2ok">2단계 「꼭 확인할 사항」을 모두 해 봤다</label></li>
     </ul>
   </div>
   <div class="step">
@@ -447,12 +442,13 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
 - 기다리는 동안 '생각 중...'을 보여 줘.</div>
   </div>
   <div class="step">
-    <div class="step-h"><div class="num look">20</div><div class="step-t">「컵라면」을 쓰고 「AI로 맞추기」를 눌러 봐요</div></div>
+    <div class="step-h"><div class="num look">20</div><div class="step-t">3단계 앱이 나왔어요 — 「꼭 확인할 사항」을 해 봐요</div></div>
+    <p class="step-d">②에서 AI가 쓴 개발계획(채팅을 위로 올리면 있어요)에서 <b>3단계의 「꼭 확인할 사항」</b>을 해 봐요.
+       예를 들면 「컵라면」을 쓰고 「AI로 맞추기」를 누른 뒤, 맞춰진 시간으로 시작해 보는 것처럼요.</p>
     <p class="step-d">그림은 예시예요. 내 앱은 모양도, AI가 알려 주는 이유도 조금 달라도 괜찮아요.</p>
     <img src="img/s20.jpg" alt="3단계 결과 예시 — 컵라면 3분">
     <ul class="checks">
-      <li><label><input type="checkbox" data-save="p1-s3a">「컵라면」을 넣으면 시간과 이유가 나온다</label></li>
-      <li><label><input type="checkbox" data-save="p1-s3b">그 시간으로 시작이 된다</label></li>
+      <li><label><input type="checkbox" data-save="p1-s3ok">3단계 「꼭 확인할 사항」을 모두 해 봤다</label></li>
     </ul>
   </div>
 </section>
@@ -527,8 +523,8 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
         <textarea data-save="p2-scenario" data-label="3. 사용자 시나리오" rows="3" placeholder="예: 주말 점심에 가족이 메뉴를 못 정할 때 내가 '뽑기!'를 누른다 → 메뉴 하나가 크게 나온다 → 마음에 안 들면 한 번 더 누른다."></textarea></div>
       <div class="row"><label>4. 주요기능<small>꼭 있어야 하는 기능</small></label>
         <textarea data-save="p2-features" data-label="4. 주요기능" rows="2" placeholder="예: 메뉴 넣기 · 빼기, 뽑기 버튼, 뽑힌 메뉴 크게 보여 주기"></textarea></div>
-      <div class="row"><label>5. 기술스택<small>만드는 도구</small></label>
-        <textarea data-save="p2-stack" data-label="5. 기술스택" rows="1" data-example="Gemini Canvas"></textarea></div>
+      <div class="row"><label>5. 사용하는 도구<small>앱을 만드는 프로그램</small></label>
+        <textarea data-save="p2-stack" data-label="5. 사용하는 도구" rows="1" data-example="Gemini Canvas"></textarea></div>
       <div class="row"><label>6. 주요화면<small>손그림 스케치 — 그림은 따로 붙여요</small></label>
         <textarea data-save="p2-screen" data-label="6. 주요화면" rows="1" data-example="함께 붙인 손그림 스케치처럼."></textarea></div>
     </form>
@@ -539,7 +535,8 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
   </div>
   <div class="step">
     <div class="step-h"><div class="num">26</div><div class="step-t">② 보완 — [복사] → <code>⌘V</code> → [그림 복사] → <code>⌘V</code> → 보내기</div></div>
-    <p class="step-d">답을 읽고 [보완]이 내 생각과 다르면 고쳐 달라고 해요. 채팅 이름도 내 별명으로 바꿔 둬요 (13 · 14번).</p>
+    <p class="step-d">부탁 글 아래 <b>노란 부분이 24번에 쓴 내 기획서</b>예요. 비어 있으면 24번 칸부터 채워요.
+       답을 읽고 [보완]이 내 생각과 다르면 고쳐 달라고 해요. 채팅 이름도 내 이름으로 바꿔 둬요 (13 · 14번).</p>
     <div class="copy">아래 한 장 기획서를 함께 보완해 개발계획을 세워줘. 아직 앱은 만들지 마.
 - 빠졌거나 애매한 곳을 초등학생이 쓰기 쉽게 채우고, 채운 곳에는 [보완]이라고 표시해 줘.
 - 가장 핵심 기능부터, 한 단계에 기능 하나씩. 단계별로 개발계획을 세워줘.
@@ -587,7 +584,7 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
   </div>
   <div class="step">
     <div class="step-h"><div class="num">31</div><div class="step-t">링크를 갤러리와 여기에 붙인다</div></div>
-    <p class="step-d"><a href="https://docs.google.com/spreadsheets/d/16s2b7ilkaoMZclJNNjk2iVf-09R7p3pMMKNF2e6MW88/edit" target="_blank" rel="noopener" data-gallery>우리 갤러리 시트</a>를 열어 빈 줄에 별명 · 앱 이름 · 링크 · 한 줄 소개를 써요.
+    <p class="step-d"><a href="https://docs.google.com/spreadsheets/d/16s2b7ilkaoMZclJNNjk2iVf-09R7p3pMMKNF2e6MW88/edit" target="_blank" rel="noopener" data-gallery>우리 갤러리 시트</a>를 열어 빈 줄에 이름 · 앱 이름 · 링크 · 한 줄 소개를 써요.
        친구들의 앱도 열어서 써 봐요.</p>
     <div class="write-box"><b>내 앱 링크</b><textarea class="write" data-save="share-link" rows="1"></textarea></div>
     <div class="tip"><svg width="22" height="22"><use href="#m-spark"/></svg>
@@ -598,7 +595,7 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
 
 <div class="done">
   <h3>막혔을 때</h3>
-  <p>대부분 아래에서 해결돼요. 그래도 안 되면 손을 들어 강사를 불러요.</p>
+  <p>대부분 아래에서 해결돼요. 그래도 안 되면 손을 들어 선생님을 불러요.</p>
   <ul>
     <li><b>미리보기에 코드가 글자로 그대로 보여요</b> → 「지금 미리보기 화면이 깨져서 코드가 글자로 보여. 제대로 된 화면이 나오게 고쳐 줘.」</li>
     <li><b>고쳤더니 디자인이 사라졌어요 · 더 나빠졌어요</b> → Canvas 위쪽 ↶ (이전 버전)으로 되돌린 뒤, 「코드는 빠짐없이 전체를 써 줘」를 붙여 다시 말해요</li>
@@ -607,7 +604,7 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
     <li><b>「오류가 발생한 것 같습니다」 「요청을 처리하는 데 어려움이 있습니다」</b> → 입력창 오른쪽 아래를 「자동 모드」로 바꾼 뒤, 그 답 아래 ↻ (다시 생성)을 눌러요</li>
     <li><b>엉뚱한 답 · 「도와드릴 수 없습니다」</b> → 그 답 아래 ↻ (다시 생성)을 눌러요</li>
     <li><b>앱 속 AI가 끝내 안 돼요</b> → 「'AI로 맞추기' 대신 자주 쓰는 버튼(컵라면 3분, 양치 3분, 줄넘기 5분)을 만들어 줘.」</li>
-    <li><b>카메라가 안 켜져요</b> → 스캐너에 뜨는 안내를 따라요. 그래도 안 되면 강사를 불러요</li>
+    <li><b>카메라가 안 켜져요</b> → 스캐너에 뜨는 안내를 따라요. 그래도 안 되면 선생님을 불러요</li>
     <li><b>그림 복사가 안 돼요</b> → [내려받기]를 누른 뒤, Gemini 입력창 「+」 → 「파일 업로드」로 올려요</li>
   </ul>
   <p class="more"><b>한 번에 한 가지만!</b> 여러 개를 한꺼번에 고쳐 달라고 하면 다른 곳이 망가지기 쉬워요.</p>
@@ -642,59 +639,19 @@ footer .tag{font-family:var(--en);font-weight:700;font-style:italic;font-size:17
 
 </div>
 
-<!-- 눌러서 크게 보기 — 화면 전체에 폭 1200px 로 띄우고, 아무 곳이나 누르면 닫는다 -->
-<div id="zoom"><img alt=""><p class="hint">아무 곳이나 누르거나 Esc 를 누르면 닫혀요</p></div>
+<!-- 눌러서 크게 보기 — 캡처를 새 창에 원본 크기로 연다.
+     shortcut: 전체 화면 덮개가 느리고 깜빡여서 임시로 새 창을 쓴다, 엔진(스킬 단계)에서 다시 정할 것 -->
 <script>
 (function(){
-  var MAXW = 1200;                        // 원본(1600px)은 작은 화면에서 좌우로 계속 밀어야 한다
-  var box = document.getElementById('zoom');
-  var big = box.querySelector('img');
-
-  var fsOn  = function(el){ return el.requestFullscreen || el.webkitRequestFullscreen; };
-  var fsOff = function(){ return document.exitFullscreen || document.webkitExitFullscreen; };
-  var fsEl  = function(){ return document.fullscreenElement || document.webkitFullscreenElement; };
-  var hush  = function(p){ if (p && p.catch) p.catch(function(){}); };
-
-  function fit(){                         // 1200px 로 맞추되 원본보다 키우지는 않는다
-    if (big.naturalWidth) big.style.width = Math.min(big.naturalWidth, MAXW) + 'px';
-  }
-  function center(){
-    box.scrollTop = 0;
-    box.scrollLeft = Math.max(0, (box.scrollWidth - box.clientWidth) / 2);
-  }
-  big.addEventListener('load', function(){ fit(); center(); });
-
-  function open(el){
-    big.style.width = '';
-    big.src = el.getAttribute('src');
-    big.alt = el.alt || '';
-    box.classList.add('on');
-    fit();                                // 캐시된 이미지는 load 가 안 온다
-    document.body.style.overflow = 'hidden';
-    // 분할뷰에서도 화면 전체를 쓰도록. 막히면 창 안 덮개로 그냥 남는다.
-    var go = fsOn(box);
-    if (go) hush(go.call(box));
-    requestAnimationFrame(center);
-  }
-  function close(){
-    if (!box.classList.contains('on')) return;
-    box.classList.remove('on');
-    big.removeAttribute('src');
-    big.style.width = '';
-    document.body.style.overflow = '';
-    var out = fsOff();
-    if (out && fsEl()) hush(out.call(document));
-  }
-
   [].forEach.call(document.querySelectorAll('.step img, .preview img'), function(el){
     if (el.closest('.dl')) return;        // 내려받기 썸네일은 확대하지 않는다
-    el.addEventListener('click', function(){ open(el); });
-  });
-  box.addEventListener('click', close);
-  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
-  // 전체화면만 Esc 로 빠져나온 경우에도 덮개를 같이 닫는다
-  ['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){
-    document.addEventListener(ev, function(){ if (!fsEl()) close(); });
+    el.addEventListener('click', function(){
+      // 창 크기 = 그림 크기 (화면보다 크면 화면에 맞춤). 같은 이름이라 여러 번 눌러도 창은 하나
+      var w = Math.min(el.naturalWidth || 1280, screen.availWidth);
+      var h = Math.min((el.naturalHeight || 720) + 60, screen.availHeight);
+      var win = window.open(el.currentSrc || el.src, 'sic-zoom', 'popup,width=' + w + ',height=' + h);
+      if (win) win.focus();
+    });
   });
 })();
 </script>
