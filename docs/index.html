@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>따라 만들기 — 서울발명가클럽</title>
+<style>
+:root{--g:#00a954;--y:#fabe00;--bg:#eaeadd;--ink:#000}
+*{box-sizing:border-box}
+@font-face{font-family:NS;src:url("vibe-coding/fonts/NanumSquareR.ttf");font-weight:400}
+@font-face{font-family:NS;src:url("vibe-coding/fonts/NanumSquareB.ttf");font-weight:700}
+@font-face{font-family:NSAC;src:url("vibe-coding/fonts/NanumSquareAcEB.ttf");font-weight:800}
+@font-face{font-family:PD;src:url("vibe-coding/fonts/PalanquinDark-600.woff2") format("woff2");font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:NS,system-ui,sans-serif;
+     font-size:17px;line-height:1.65;-webkit-text-size-adjust:100%}
+.wrap{max-width:1000px;margin:0 auto;padding:40px 24px 80px}
+.logo{height:34px;display:block;margin-bottom:34px}
+.eyebrow{font-family:PD,sans-serif;font-size:15px;letter-spacing:.06em;color:#7a7a68;
+         text-transform:lowercase;margin:0 0 6px}
+h1{font-family:NSAC,sans-serif;font-size:46px;line-height:1.15;margin:0 0 14px}
+.lead{font-size:19px;max-width:660px;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;margin-top:40px}
+a.card{display:block;text-decoration:none;color:inherit;background:#fff;
+       border:2px solid var(--ink);border-radius:20px;padding:22px 22px 18px;
+       transition:transform .12s,box-shadow .12s}
+a.card:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+.num{font-family:PD,sans-serif;font-size:14px;color:var(--g);text-transform:lowercase;margin:0}
+.card h3{font-family:NSAC,sans-serif;font-size:25px;margin:2px 0 8px}
+.card p{font-size:15px;margin:0 0 14px;color:#333}
+.pills{list-style:none;display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0}
+.pills li{font-size:12.5px;border:1.5px solid var(--ink);border-radius:999px;padding:2px 10px;background:var(--bg)}
+.pills li:first-child{background:var(--y)}
+footer{margin-top:64px;padding-top:22px;border-top:2px solid var(--ink);
+       display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:baseline}
+footer p{margin:0;font-size:14px;color:#5a5a4c}
+footer .slogan{font-family:PD,sans-serif;font-style:italic;font-weight:600;color:var(--g);
+               text-transform:lowercase;font-size:15px}
+@media(max-width:560px){h1{font-size:34px}.wrap{padding:28px 18px 60px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="vibe-coding/logo.svg" alt="서울발명가클럽">
+  <p class="eyebrow">tutorials</p>
+  <h1>따라 만들기</h1>
+  <p class="lead">문서를 화면 옆에 띄워 두고 한 단계씩 따라오면 돼요.</p>
+  <div class="grid">
+    <a class="card" href="vibe-coding/">
+      <p class="num">vibe coding</p>
+      <h3>말로 만드는 나만의 앱</h3>
+      <p>코드를 몰라도 괜찮아요. 무엇을 만들지 정확하게 말하면 AI가 코드를 써 줘요. 오늘은 같은 네 단계로 앱을 두 개 만들어요. 처음은 강사와 함께, 다음은 혼자!</p>
+      <ul class="pills"><li>31단계</li><li>걸리는 시간 약 100분</li><li>도구 Gemini Canvas</li></ul>
+    </a>
+    <a class="card" href="https://seoulinventors.github.io/appinventor-tutorial/" target="_blank" rel="noopener">
+      <p class="num">app inventor</p>
+      <h3>앱 인벤터 따라 만들기</h3>
+      <p>블록 두 개짜리 첫 앱부터 AI 챗봇까지, 앱 여섯 개를 혼자 만들어 봐요.</p>
+      <ul class="pills"><li>6개</li><li>MIT App Inventor</li></ul>
+    </a>
+  </div>
+  <footer>
+    <p>서울발명가클럽 · Young Inventor</p>
+    <p class="slogan">make it happen, make it real</p>
+  </footer>
+</div>
+</body>
+</html>

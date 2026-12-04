@@ -1,0 +1,79 @@
+/* parts.css — SIC tutorial interactive parts. 서울발명가클럽 튜토리얼 부품 서식.
+   템플릿 CSS(색 변수 · 서체)를 그대로 쓰고 그 위에 덧붙인다. 템플릿은 건드리지 않는다.
+   색 규칙(원본 워크북에서 이어 옴): 회색 상자 = 복사해서 붙이는 글 · 노란 칸 = 내가 쓰는 칸 */
+
+/* ── 복사 상자 ─────────────────────────────────────────── */
+.copy{position:relative;background:#f1f1ea;border:2px solid var(--black);border-radius:var(--radius-sm);
+  padding:16px 20px 16px;margin:14px 0 0 48px;font-size:15.5px;line-height:1.7}
+.copy-body{white-space:pre-wrap;word-break:keep-all;padding-right:84px}
+.copy-btn{position:absolute;top:10px;right:10px;font:700 14px var(--kr);cursor:pointer;
+  background:var(--green);color:#fff;border:2px solid var(--black);border-radius:var(--radius-pill);
+  padding:4px 14px}
+.copy-btn:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--black)}
+.copy-btn.done{background:var(--yellow);color:var(--black)}
+.copy-label{margin:18px 0 0 48px;font-size:14px;font-weight:700;color:var(--muted)}
+
+/* ── 쓰는 칸 · 기획서 ─────────────────────────────────── */
+.write,.plan textarea{display:block;width:100%;font:400 16px/1.6 var(--kr);color:var(--ink);
+  background:#fff8dc;border:2px solid var(--yellow);border-radius:var(--radius-sm);
+  padding:10px 14px;resize:vertical;field-sizing:content;min-height:2.9em}
+.write:focus,.plan textarea:focus{outline:none;border-color:var(--black);background:#fff}
+.write-box{margin:14px 0 0 48px}
+.write-box > b{display:block;font-size:14px;color:var(--muted);margin:0 0 6px}
+.plan{background:#fff;border:2px solid var(--black);border-radius:var(--radius-lg);
+  padding:20px 22px;margin:14px 0 0 48px}
+.plan h5{font-family:var(--kr-display);font-weight:800;font-size:18px;margin:0 0 12px}
+.plan .row{margin:0 0 14px}
+.plan label{display:block;font-weight:700;margin:0 0 4px}
+.plan label small{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+
+/* ── 체크 ─────────────────────────────────────────────── */
+.checks{list-style:none;margin:14px 0 0 48px;padding:0}
+.checks li{margin:0 0 8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.checks input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--green);flex:0 0 auto}
+
+/* ── 표 (메뉴 · 단계 추적표 · 막혔을 때) ───────────────── */
+.tbl{width:calc(100% - 48px);margin:14px 0 0 48px;border-collapse:collapse;background:#fff;
+  border:2px solid var(--black);font-size:15px}
+.tbl th,.tbl td{border:1.5px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+.tbl th{background:var(--warmgray);font-weight:700}
+.tbl td .write{min-height:2.2em;padding:6px 10px}
+.tbl input[type=checkbox]{width:22px;height:22px;accent-color:var(--green)}
+
+/* ── 알림 · 지우기 ───────────────────────────────────── */
+.parts-alert{position:sticky;top:0;z-index:50;background:var(--yellow);border-bottom:2px solid var(--black);
+  padding:10px 20px;font-weight:700;text-align:center}
+[data-reset]{font:700 14px var(--kr);cursor:pointer;background:#fff;color:var(--muted);
+  border:1.5px solid var(--line);border-radius:var(--radius-pill);padding:6px 16px}
+[data-reset].armed{background:var(--orange);color:#fff;border-color:var(--black)}
+
+@media (max-width:640px){
+  .copy,.copy-label,.write-box,.plan,.checks,.tbl{margin-left:0} .tbl{width:100%}
+}
+@media print{ .copy-btn,[data-reset]{display:none} }
+
+/* ── 스케치 스캐너 (scanner.js) ────────────────────────── */
+.scan{background:#fff;border:2px solid var(--black);border-radius:var(--radius-lg);padding:18px 20px;margin:14px 0 0 48px}
+.scan-stage{position:relative;background:var(--warmgray);border-radius:var(--radius-sm);overflow:hidden;
+  min-height:180px;display:flex;align-items:center;justify-content:center}
+.scan-empty{color:var(--muted);font-size:15px;padding:40px 20px;text-align:center}
+.scan-video,.scan-frame,.scan-result{display:block;width:100%;height:auto}
+/* .scan 을 붙여야 템플릿의 .step img{width:100%} 를 이긴다 — 안 그러면 결과 그림이 가로로 늘어나 찌그러져 보인다 */
+.scan .scan-result{max-height:520px;width:auto;max-width:100%;border:2px solid var(--black);background:#fff;cursor:default}
+.scan-count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font:800 140px var(--kr-display);color:#fff;text-shadow:0 0 18px rgba(0,0,0,.6);pointer-events:none}
+.scan-adjust{position:relative;width:100%;touch-action:none;user-select:none}
+.scan-poly{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scan-poly polygon{fill:rgba(0,169,84,.12);stroke:var(--green);stroke-width:6;vector-effect:non-scaling-stroke}
+.scan-dot{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;
+  background:var(--green);border:3px solid #fff;box-shadow:0 0 0 2px var(--black);cursor:grab}
+.scan-dot:active{cursor:grabbing;transform:scale(1.2)}
+.scan-msg{margin:12px 0 0;font-size:15.5px;min-height:1.6em}
+.scan-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.scan-btn{font:700 15px var(--kr);cursor:pointer;background:#fff;color:var(--ink);
+  border:2px solid var(--black);border-radius:var(--radius-pill);padding:6px 18px}
+.scan-btn.main{background:var(--green);color:#fff}
+.scan-btn:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--black)}
+@media (max-width:640px){ .scan{margin-left:0} }
+@media print{ .scan-btns{display:none} }
